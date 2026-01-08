@@ -1,0 +1,9 @@
+builds/
+*.o
+*.log
+*.tmp
+.DS_Store
+.vscode/
+.idea/
+shell.nix
+*.asm
