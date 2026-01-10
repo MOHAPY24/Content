@@ -31,9 +31,9 @@ make
 Create a `ContentBuild` file in your project directory to define your build instructions. Here is an example:
 
 ```
-! Sample ContentBuild file
-set $CC "gcc";
-compile $CC "main.c" -o "main";
+# Sample ContentBuild file
+set CC to "gcc";
+use $CC "main.c -o main";
 ```
 
 Run the build process with the following command:
