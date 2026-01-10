@@ -5,6 +5,7 @@ typedef enum {
     TOKEN_EOF,
     TOKEN_IDENTIFIER,
     TOKEN_NUMBER,
+    TOKEN_RESULT,
     TOKEN_STRING,
     TOKEN_KEYWORD,
 } TokenType;

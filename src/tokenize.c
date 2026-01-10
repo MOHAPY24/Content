@@ -11,6 +11,10 @@ Token *tokenize(char* code, int *size){
     int bufi = 0;
     for(int i = 0; code[i] != '\0'; i++){
         char c = code[i];
+        if(toki > 0 && strcmp(toklist[toki - 1].value, ";") != 0 && c == '\n'){
+            fprintf(stderr, "No semi-colon at the end of line.\n");
+            exit(EXIT_FAILURE);
+        }
         if(!incomment){
             if(isalpha(c) && in_shell == 0){
                 buf[bufi] = c;
@@ -38,6 +42,92 @@ Token *tokenize(char* code, int *size){
                     }
                     bufi = 0;
                     toki++;
+                    continue;
+                }
+
+                if(strcmp(buf, "set") == 0){
+                    toklist[toki].type = TOKEN_KEYWORD;
+                    toklist[toki].value = strdup(buf);
+                    toki++;
+                    
+                    for(int z = 0; z < sizeof(buf); z++){
+                        buf[z] = '\0';
+                    }
+                    bufi = 0;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    i--;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    while(isalnum(code[i]) || code[i] == '_'){
+                        buf[bufi] = code[i];
+                        bufi++;
+                        i++;
+                    }
+                    i--;
+                    buf[bufi] = '\0';
+                    
+                    toklist[toki].type = TOKEN_IDENTIFIER;
+                    toklist[toki].value = strdup(buf);
+                    toki++;
+                
+                    for(int z = 0; z < sizeof(buf); z++){
+                        buf[z] = '\0';
+                    }
+                    bufi = 0;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    i--;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    while(isalnum(code[i])){
+                        buf[bufi] = code[i];
+                        bufi++;
+                        i++;
+                    }
+                    i--;
+                    buf[bufi] = '\0';
+                    
+                    if(strcmp(buf, "to") != 0){
+                        fprintf(stderr, "Expected 'to' keyword after set variable name\n");
+                        exit(EXIT_FAILURE);
+                    }
+                    
+                    toklist[toki].type = TOKEN_KEYWORD;
+                    toklist[toki].value = strdup(buf);
+                    toki++;
+                    for(int z = 0; z < sizeof(buf); z++){
+                        buf[z] = '\0';
+                    }
+                    bufi = 0;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    i--;
+                    
+                    i++;
+                    while(isspace(code[i])) i++;
+                    while(isalnum(code[i]) || code[i] == '_' || code[i] == '.'){
+                        buf[bufi] = code[i];
+                        bufi++;
+                        i++;
+                    }
+                    i--;
+                    buf[bufi] = '\0';
+                    
+                    toklist[toki].type = TOKEN_RESULT;
+                    toklist[toki].value = strdup(buf);
+                    toki++;
+                    
+                    for(int z = 0; z < sizeof(buf); z++){
+                        buf[z] = '\0';
+                    }
+                    bufi = 0;
+                    
                     continue;
                 }
 
@@ -92,7 +182,6 @@ Token *tokenize(char* code, int *size){
                     exit(EXIT_FAILURE);
                 }
             }
-
         }
 
         if(incomment == true && c == '\n'){

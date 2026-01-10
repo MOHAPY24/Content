@@ -26,13 +26,14 @@ char *read_file(const char *path) {
 
 int main(int argc, char *argv[]) {
     int size;
+    int quiet = 0;
     char *content = NULL;
 
     if (argc == 1) {
         content = read_file("ContentBuild");
     }
     else if (argc == 2 && strcmp(argv[1], "-q") == 0 || strcmp(argv[1], "--quiet") == 0) {
-        return 0;
+        quiet = 1;
     }
     else if (argc == 3 && strcmp(argv[1], "-p") == 0 || strcmp(argv[1], "--path") == 0) {
         content = read_file(argv[2]);
