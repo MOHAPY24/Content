@@ -51,9 +51,9 @@ int main(int argc, char *argv[]) {
     }
 
     Token *tokens = tokenize(content, &size);
-    for (int i = 0; i < size; i++) {
-        printf("%s\n", tokens[i].value);
-    }
+    // for (int i = 0; i < size; i++) {
+    //     printf("%s\n", tokens[i].value);
+    // }
 
     free(tokens);
     free(content);
