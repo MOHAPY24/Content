@@ -177,8 +177,7 @@ Token *tokenize(char* code, int *size){
                     continue;
                 }
                 else{
-                    printf("%c", c);
-                    fprintf(stderr, "Unkown token :(\n");
+                    fprintf(stderr, "Unknown Token\n");
                     exit(EXIT_FAILURE);
                 }
             }
