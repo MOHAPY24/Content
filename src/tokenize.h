@@ -8,6 +8,8 @@ typedef enum {
     TOKEN_RESULT,
     TOKEN_STRING,
     TOKEN_KEYWORD,
+    TOKEN_VARIABLE,
+    TOKEN_SEMICOLON,
 } TokenType;
 
 typedef struct {
@@ -16,3 +18,4 @@ typedef struct {
 } Token;
 
 Token *tokenize(char* code, int *size);
+void free_tokens(Token *tokens, int size);
