@@ -1,3 +1,10 @@
-entry;
-# hello
-set CC to clang;
+# Sample ContentBuild file
+
+set CC "gcc";
+set FLAGS "-Wall";
+
+print "Building with" CC;
+
+compile CC FLAGS "test.c" -o "test_program";
+
+shell "echo" "Build complete!";

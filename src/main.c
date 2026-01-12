@@ -1,5 +1,7 @@
 #include "all.h"
 #include "tokenize.h"
+#include "parser.h"
+#include "executor.h"
 
 char *read_file(const char *path) {
     FILE *file = fopen(path, "r");
@@ -28,35 +30,43 @@ int main(int argc, char *argv[]) {
     int size;
     int quiet = 0;
     char *content = NULL;
+    char *filepath = "ContentBuild";
 
-    if (argc == 1) {
-        content = read_file("ContentBuild");
-    }
-    else if (argc == 2 && strcmp(argv[1], "-q") == 0 || strcmp(argv[1], "--quiet") == 0) {
-        quiet = 1;
-    }
-    else if (argc == 3 && strcmp(argv[1], "-p") == 0 || strcmp(argv[1], "--path") == 0) {
-        content = read_file(argv[2]);
-    }
-    else {
-        fprintf(stderr, "Usage:\n");
-        fprintf(stderr, "  %s\n", argv[0]);
-        fprintf(stderr, "  %s -q\n", argv[0]);
-        fprintf(stderr, "  %s -p <path>\n", argv[0]);
-        return EXIT_FAILURE;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-q") == 0 || strcmp(argv[i], "--quiet") == 0) {
+            quiet = 1;
+        }
+        else if ((strcmp(argv[i], "-p") == 0 || strcmp(argv[i], "--path") == 0) && i + 1 < argc) {
+            filepath = argv[++i];
+        }
+        else if (argv[i][0] != '-') {
+            filepath = argv[i];
+        }
+        else {
+            fprintf(stderr, "Usage: %s [options] [file]\n", argv[0]);
+            fprintf(stderr, "Options:\n");
+            fprintf(stderr, "  -q, --quiet    Suppress output\n");
+            fprintf(stderr, "  -p, --path     Path to build file\n");
+            return EXIT_FAILURE;
+        }
     }
 
+    content = read_file(filepath);
     if (!content) {
         perror("Unable to read build file");
         return EXIT_FAILURE;
     }
 
     Token *tokens = tokenize(content, &size);
-    // for (int i = 0; i < size; i++) {
-    //     printf("%s\n", tokens[i].value);
-    // }
+    AST *ast = parse(tokens, size);
+    Context *ctx = create_context(quiet);
 
-    free(tokens);
+    execute(ast, ctx);
+
+    free_context(ctx);
+    free_ast(ast);
+    free_tokens(tokens, size);
     free(content);
+
     return EXIT_SUCCESS;
 }
