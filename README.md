@@ -2,9 +2,7 @@
 
 ## WARNING!
 
-This README is for the future full release of Content, which is currently under development. The features and instructions mentioned here may not be fully implemented or functional in the current version. Please refer to the latest documentation for the most accurate and up-to-date information.
-
-Currently under Alpha 0.0.1, NONE of the features mentioned below are implemented yet.
+This README is for the future full release of Content, which is currently under development. The features and instructions mentioned here may not be fully implemented or functional in the current version.
 
 ## Overview
 Content is a straightforward build system designed to simplify the process of automation by handling tasks such as compiling code, managing dependencies, and organizing project files in a english-like syntax through a DSL (Domain Specific Language) for Shell.
@@ -27,13 +25,20 @@ cmake ..
 make
 ```
 
+Or if you have content already built:
+```bash
+git clone https://github.com/MOHAPY24/Content.git
+cd Content
+./Content ContentBuild
+```
+
 ## Usage
 Create a `ContentBuild` file in your project directory to define your build instructions. Here is an example:
 
 ```
 # Sample ContentBuild file
 set CC to "gcc";
-use $CC "main.c -o main";
+use $CC "main.c" -o "main";
 ```
 
 Run the build process with the following command:
