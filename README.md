@@ -17,7 +17,7 @@ Content is a straightforward build system designed to simplify the process of au
 ## Installation
 To install Content, clone the repository and build it using CMake:
 ```bash
-git clone https://github.com/MOHAPY24/Content.git
+git clone https://github.com/sirruserror/Content.git
 cd Content
 mkdir build
 cd build
@@ -27,7 +27,7 @@ make
 
 Or if you have content already built:
 ```bash
-git clone https://github.com/MOHAPY24/Content.git
+git clone https://github.com/sirruserror/Content.git
 cd Content
 ./Content ContentBuild
 ```
